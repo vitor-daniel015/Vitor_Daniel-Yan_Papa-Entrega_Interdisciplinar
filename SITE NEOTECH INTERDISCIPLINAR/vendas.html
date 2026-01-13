@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoTech</title>
+    <link rel="stylesheet" href="Bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./assets/css/footer.css">
+    <link rel="stylesheet" href="./assets/css/header.css">
+    <link rel="stylesheet" href="./assets/css/root.css">
+    <link rel="stylesheet" href="./assets/css/vendas.css">
+    <link rel="shortcut icon" href="./assets/img/icone.webp">
+</head>
+
+<body class="bg-dark text-white">
+
+
+    <nav class="navbar navbar-expand-lg bg-primary-color ps-3 pe-3" style="height: 75px; border-bottom: 1px solid var(--tertiary-color);">
+        <div class="container-fluid position-relative">
+            <a class="navbar-brand text-white d-flex align-items-center fs-5 fw-bold" style="letter-spacing: 2px;" href="#">
+                <img src="assets/img/icone.webp" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
+                <span class="ps-3"></span>NeoTech
+            </a>
+            <button class="navbar-toggler p-0 o-0 border-0 d-flex align-items-center justify-content-center" type="button"
+                data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon d-lg-none o-0 border-0 d-flex align-items-center justify-content-center"><i
+                        data-lucide="menu" class="text-white"></i></span>
+            </button>
+            <div class="collapse navbar-collapse d-lg-flex justify-content-lg-end" id="nav">
+                <ul class="navbar-nav meio gap-4">
+                    <li class="nav-item d-flex align-items-lg-center justify-content-center">
+                        <a class="nav-link text-white p-0" aria-current="page" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item d-flex align-items-center justify-content-center">
+                        <a class="nav-link text-white p-0" href="vendas.html?filter=computadores">Computadores</a>
+                    </li>
+                    <li class="nav-item d-flex align-items-center justify-content-center">
+                        <a class="nav-link text-white p-0" href='vendas.html?filter=notebook'>Notebooks</a>
+                    </li>
+                    <li class="nav-item d-flex align-items-center justify-content-center">
+                        <a class="nav-link text-white p-0 text-nowrap" href="vendas.html?filter=componentes">Componentes de PC</a>
+                    </li>
+                    <li class="nav-item d-flex align-items-center justify-content-center">
+                        <a class="nav-link text-white p-0" href="vendas.html?filter=acessorios">Acessórios</a>
+                    </li>
+                    <li class="nav-item d-flex align-items-center justify-content-center">
+                        <a class="nav-link text-white p-0" href="contato.html">Contato</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav d-flex flex-nowrap">
+                    <li class="nav-item d-flex align-items-lg-center justify-content-lg-center gap-3">
+                        <a class="nav-link text-white" data-bs-toggle="offcanvas" href="#cartOffcanvas" role="button">
+                            <i data-lucide="shopping-cart"></i>
+                        </a>
+                        <a class="nav-link text-white" href="./cadastro.html"><i data-lucide="user-round"></i></a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    
+    <div class="offcanvas offcanvas-end bg-primary-color text-white" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+        <h5 class="offcanvas-title color-tertiary-color">Seu Carrinho</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+        
+        
+        <div id="cartItems" class="flex-grow-1 overflow-auto mb-3" style="max-height: 50vh;">
+            <p class="text-white-50">Seu carrinho está vazio.</p>
+        </div>
+    
+        
+        <div class="mb-3">
+            <label for="cep" class="form-label">CEP:</label>
+            <input type="text" id="cep" class="form-control bg-dark text-white" placeholder="00000-000">
+            <button class="btn btn-outline w-100 mt-2" onclick='calcularFrete(document.querySelector("#cep").value)'>Calcular Frete</button>
+        </div>
+    
+        <div class="mb-3">
+            <label for="endereco" class="form-label">Endereço de Entrega:</label>
+            <input type="text" id="endereco" class="form-control bg-dark text-white" placeholder="Rua, Número, Bairro, Cidade">
+        </div>
+    
+        
+        <div class="mb-3">
+            <div class="d-flex justify-content-between">
+            <span>Subtotal:</span>
+            <span id="subtotal">R$ 0,00</span>
+            </div>
+            <div class="d-flex justify-content-between">
+            <span>Frete:</span>
+            <span id="frete">R$ 0,00</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between fw-bold">
+            <span>Total:</span>
+            <span id="total">R$ 0,00</span>
+            </div>
+        </div>
+    
+        <button class="btn bg-quinary-color text-black fw-medium w-100">Finalizar Compra</button>
+        </div>
+    </div>
+  
+
+
+    <div class="container-fluid min-vh-100 py-5">
+        <div class="row">
+            
+            <aside class="col-lg-3 col-md-4 mb-4">
+                <div class="p-3 rounded bg-primary-color" style="border: 0.2px solid #01c38c48;">
+                    <h4 class="fw-bold mb-3 color-tertiary-color">Filtros</h4>
+                    <div class="mb-4">
+                        <h6 class="fw-bold">Categorias</h6>
+                        <input id="pesquisar" type="text" class="form-control mb-2 bg-dark text-white filter-input" placeholder="Buscar Produtos..." style="border: 1px solid var(--tertiary-color);">
+                        <div class="custom-checkbox-group"> 
+                            <label class="custom-checkbox"><input type="checkbox" name="categoria" value="notebook"><span class="checkmark"></span> Notebooks </label> 
+                            <label class="custom-checkbox"><input type="checkbox" name="categoria" value="computador"> <span class="checkmark"></span> Computadores </label> 
+                            <label class="custom-checkbox"><input type="checkbox" name="categoria" value="componentes"><span class="checkmark"></span> Componentes </label> 
+                            <label class="custom-checkbox"><input type="checkbox" name="categoria" value="componentes"><span class="checkmark"></span> Acessórios </label> 
+                        </div>
+                    </div>
+
+                    
+                    <div class="mb-4">
+                        <h6 class="fw-bold">Marcas</h6>
+                        <div class="custom-checkbox-group"> 
+                            <label class="custom-checkbox"><input type="checkbox" name="Marcas" value="notebook"><span class="checkmark"></span>ASUS</label> 
+                            <label class="custom-checkbox"><input type="checkbox" name="Marcas" value="computador"> <span class="checkmark"></span>MSI</label> 
+                            <label class="custom-checkbox"><input type="checkbox" name="Marcas" value="componentes"><span class="checkmark"></span>Gigabyte</label> 
+                            <label class="custom-checkbox"><input type="checkbox" name="Marcas" value="componentes"><span class="checkmark"></span> Dell </label> 
+                            <label class="custom-checkbox"><input type="checkbox" name="Marcas" value="componentes"><span class="checkmark"></span> Lenovo </label> 
+                            <label class="custom-checkbox"><input type="checkbox" name="Marcas" value="componentes"><span class="checkmark"></span> Acer </label> 
+                        </div>
+                    </div>
+
+                    
+                    <div>
+                        <h6 class="fw-bold">Preço</h6>
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="number" class="form-control bg-dark text-white border-secondary" placeholder="Min">
+                            <span>-</span>
+                            <input type="number" class="form-control bg-dark text-white border-secondary" placeholder="Max">
+                        </div>
+                        <button class="btn btn-outline mt-2 w-100">Aplicar</button>
+                    </div>
+                </div>
+            </aside>
+
+
+            <main class="col-lg-9 col-md-8">
+                <div class="row g-4">
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="assets/img/pc4.png" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">PC Gamer Narok</h5>
+                            <p class="text-white-50 mb-2">Intel i9, RTX 4090, 64GB RAM, 2TB SSD</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 5.999</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('PC Gamer Narok', 5999, 'assets/img/pc4.png')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="assets/img/pc2.webp" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">PC Gamer Zaid</h5>
+                            <p class="text-white-50 mb-2">Ryzen 9, RTX 4070, 32GB RAM, 1TB SSD</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 4.499</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('PC Gamer Zaid', 4499, 'assets/img/pc2.webp')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="assets/img/pc3.webp" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">PC Gamer Batra</h5>
+                            <p class="text-white-50 mb-2">NVIDIA, 24GB GDDR6X, PCIe 4.0</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 9.999</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('PC Gamer Batra', 9999, 'assets/img/pc3.webp')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="assets/img/componentes1.webp" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">Placa de Video</h5>
+                            <p class="text-white-50 mb-2">RTX 4090</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 325</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('Placa de Video', 325, 'assets/img/componentes1.webp')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="assets/img/componentes2.png" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">Processador</h5>
+                            <p class="text-white-50 mb-2">Intel i11</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 49</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('Processador', 49, 'assets/img/componentes2.png')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="assets/img/componentes3.webp" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">Memória RAM</h5>
+                            <p class="text-white-50 mb-2">16gb DDR5</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 125</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('Memória RAM', 125, 'assets/img/componentes3.webp')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="assets/img/componentes4.webp" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">Armazenamento SSD</h5>
+                            <p class="text-white-50 mb-2">Sansung 2TB SSD</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 69</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('Armazenamento SSD', 69, 'assets/img/componentes4.webp')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="assets/img/componentes5.webp" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">Cooler</h5>
+                            <p class="text-white-50 mb-2">Cooler Mancer 110v</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 35</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('Cooler', 35, 'assets/img/componentes5.webp')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="assets/img/componentes6.png" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">Fonte</h5>
+                            <p class="text-white-50 mb-2">Fonte de Energia Fortek 220v</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 99</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('Fonte', 99, 'assets/img/componentes6.png')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="assets/img/monitor6.png" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">Monitor Gamer</h5>
+                            <p class="text-white-50 mb-2">Sansung 120hz 4k</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 599</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('Monitor Gamer', 599, 'assets/img/monitor6.png')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="https://images.kabum.com.br/produtos/fotos/sync_mirakl/156589/xlarge/Mouse-Gamer-T-Dagger-Bettle-RGB-8000-DPI-10-Bot-es-Preto-T-TGM305_1745611832.png" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">Mouse Gamer</h5>
+                            <p class="text-white-50 mb-2">Mouse Gamer Extreme Response</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 79</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('Mouse Gamer', 79, 'https://images.kabum.com.br/produtos/fotos/sync_mirakl/156589/xlarge/Mouse-Gamer-T-Dagger-Bettle-RGB-8000-DPI-10-Bot-es-Preto-T-TGM305_1745611832.png')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="p-3 rounded gradient box-shadow card-produto">
+                            <img src="https://shopinfo.vteximg.com.br/arquivos/ids/1676851-1000-1000/1.png?v=638714259404300000" class="w-100 rounded mb-3">
+                            <h5 class="fw-bold">Teclado Gamer</h5>
+                            <p class="text-white-50 mb-2">Teclado Mecânico Switch Azul</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 color-quinary-color">R$ 189</span>
+                                <button class="btn bg-quinary-color text-black fw-medium" onclick="adicionarAoCarrinho('Teclado Gamer', 189, 'https://shopinfo.vteximg.com.br/arquivos/ids/1676851-1000-1000/1.png?v=638714259404300000')">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+
+      <div class="toast position-fixed bottom-0 end-0 m-3 bg-primary-color text-white" id="toastCart" role="alert">
+        <div class="toast-header bg-tertiary-color text-black">
+          <strong class="me-auto">Carrinho</strong>
+          <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+          Produto adicionado ao carrinho!
+        </div>
+      </div>
+      
+
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="brand">
+                        <div class="brand-icon">NT</div>
+                        <span class="brand-name">NeoTech</span>
+                    </div>
+                    <p class="footer-description">Sua Confiavel Loja para produtos gamers de ultima geração</p>
+                    <div class="contact-info">
+                        <div><i class="icon phone"></i> +1 (15) 123-4567</div>
+                        <div><i class="icon mail"></i> support@neotech.com</div>
+                        <div><i class="icon map"></i>ETEC SALES GOMES TATUÍ</div>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Produtos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Notebooks Gamers</a></li>
+                        <li><a href="#">Monitores</a></li>
+                        <li><a href="#">Placas de Vídeo</a></li>
+                        <li><a href="#">Processadores</a></li>
+                        <li><a href="#">Memória Ram e Interna</a></li>
+                    </ul>
+                </div>
+
+
+                <div class="footer-section">
+                    <h3>Suporte</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Centro de Suporte</a></li>
+                        <li><a href="#">Suporte Técnico</a></li>
+                        <li><a href="#">Informações Sobre Nossa Empresa</a></li>
+                        <li><a href="#">Devoluções e Trocas</a></li>
+                        <li><a href="./contato.html">Contate-nos</a></li>
+                    </ul>
+                </div>
+
+
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Sobre-nós</a></li>
+                        <li><a href="#">Parcerias</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Nossos Termos de Uso</a></li>
+                        <li><a href="#">Licença Legal</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 NeoTech. Todos Direitos Reservados.</p>
+                <div class="social-links">
+                    <a href="#"><i data-lucide="facebook"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                    <a href="#"><i data-lucide="instagram"></i></a>
+                    <a href="#"><i data-lucide="youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="Bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/header.js"></script>
+    <script>
+        let carrinho = [];
+        let frete = 0;
+
+function adicionarAoCarrinho(nome, preco, imagem) {
+  const item = carrinho.find(p => p.nome === nome);
+  if (item) {
+    item.quantidade += 1;
+  } else {
+    carrinho.push({ nome, preco, imagem, quantidade: 1 });
+  }
+  atualizarCarrinho();
+  const toast = new bootstrap.Toast(document.getElementById('toastCart'));
+  toast.show();
+}
+
+function atualizarCarrinho() {
+  const container = document.getElementById('cartItems');
+  container.innerHTML = '';
+
+  if (carrinho.length === 0) {
+    container.innerHTML = '<p class="text-white-50">Seu carrinho está vazio.</p>';
+  } else {
+    carrinho.forEach(item => {
+      const div = document.createElement('div');
+      div.classList = 'd-flex align-items-center mb-3';
+      div.innerHTML = `
+        <img src="${item.imagem}" width="60" class="me-2 rounded">
+        <div class="flex-grow-1">
+          <div class="fw-bold">${item.nome}</div>
+          <div class="text-white-50">R$ ${item.preco} x ${item.quantidade}</div>
+        </div>
+        <div class="d-flex flex-column align-items-center">
+          <button class="btn btn-sm btn-outline-light" onclick="alterarQuantidade('${item.nome}', 1)">+</button>
+          <button class="btn btn-sm btn-outline-light" onclick="alterarQuantidade('${item.nome}', -1)">-</button>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  const subtotal = carrinho.reduce((acc, item) => acc + item.preco * item.quantidade, 0);
+  document.getElementById('subtotal').innerText = `R$ ${subtotal.toFixed(2)}`;
+  document.getElementById('frete').innerText = `R$ ${frete.toFixed(2)}`;
+  document.getElementById('total').innerText = `R$ ${(subtotal + frete).toFixed(2)}`;
+}
+
+function alterarQuantidade(nome, delta) {
+  const item = carrinho.find(p => p.nome === nome);
+  if (item) {
+    item.quantidade += delta;
+    if (item.quantidade <= 0) {
+      carrinho = carrinho.filter(p => p.nome !== nome);
+    }
+    atualizarCarrinho();
+  }
+}
+
+    // Filtro automático baseado no parâmetro da URL
+    window.addEventListener('DOMContentLoaded', function() {
+        const params = new URLSearchParams(window.location.search);
+        const filter = params.get('filter');
+        if (filter) {
+            // Desmarca todos os checkboxes de categoria
+            document.querySelectorAll('input[type="checkbox"][name="categoria"]').forEach(cb => {
+                cb.checked = false;
+            });
+            // Marca o checkbox correspondente ao filtro
+            const checkbox = document.querySelector('input[type="checkbox"][name="categoria"][value="' + filter + '"]');
+            if (checkbox) {
+                checkbox.checked = true;
+            }
+        }
+    });
+
+    lucide.createIcons(); 
+    
+    
+    async function calcularFrete(cep) {
+    const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+    const dados = await resposta.json();
+    let valorFrete = 0;
+    if (!dados.erro) {
+            if (dados.uf === 'SP') {
+              valorFrete = 7.00;
+            } else if (dados.uf === 'RJ') {
+                valorFrete = 12.00;
+            } else if (dados.uf === 'MG') {
+                valorFrete = 222.00;
+            } else if (dados.uf === 'PR') {
+                valorFrete = 15.00;
+            } else {
+              valorFrete = 35.00;
+          }
+          document.querySelector("#endereco").value = `${dados.uf}, ${dados.localidade}, ${dados.logradouro}`
+          document.querySelector("#frete").textContent = valorFrete.toFixed(2);
+    } else {
+      alert("CEP inválido!");
+    }
+
+    console.log(dados);
+  }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+  nav {
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid #333;
+    color: var(--text-color);
+    position: sticky;
+    z-index: 99;
+  }
+
+  .selected {
+    border-bottom: 1px solid white;
+  }
+
+  .navbar-toggler {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .navbar-toggler:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 992px) {
+    .meio {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }

@@ -1,0 +1,4 @@
+.card-informacoes {
+    border: 1px solid var(--tertiary-color);
+    backdrop-filter: blur(8px);
+}

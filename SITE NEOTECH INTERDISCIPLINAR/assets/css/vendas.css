@@ -1,0 +1,88 @@
+.gradient{
+    background: #132D45;
+    background: linear-gradient(to bottom right, rgba(19, 45, 69, 1) 0%, rgba(25, 30, 41, 1) 50%, rgba(19, 45, 69, 1) 100%);
+}
+
+.box-shadow {
+    box-shadow: #01c38c48 1px 1px 8px;
+}
+.box-shadow:hover {
+    box-shadow: #01c38c48 1px 1px 16px;
+}
+.custom-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.custom-checkbox {
+    position: relative;
+    padding-left: 2rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    user-select: none;
+    color: var(--white-color);
+}
+
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.custom-checkbox .checkmark {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    height: 18px;
+    width: 18px;
+    background-color: transparent;
+    border: 2px solid var(--tertiary-color);
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: var(--tertiary-color);
+    border-color: var(--tertiary-color);
+}
+
+.custom-checkbox .checkmark::after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid var(--black-color);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.custom-checkbox input:checked ~ .checkmark::after {
+    display: block;
+}
+
+button{
+    background: var(--quinary-color) !important;
+}
+
+#pesquisar::placeholder {
+    color: var(--white-color) !important;
+    opacity: 0.7 !important;
+}
+
+.card-produto {
+    min-height: 390px; /* ajuste conforme necessário para seu layout */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-produto img {
+    height: 200px;
+    object-fit: contain;
+    width: 100%;
+}
+

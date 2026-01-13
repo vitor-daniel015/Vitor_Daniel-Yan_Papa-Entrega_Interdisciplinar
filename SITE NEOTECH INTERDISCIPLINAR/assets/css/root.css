@@ -1,0 +1,114 @@
+
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Monteserat.ttf") format("truetype");
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+    --primary-color: #191E29;
+    --secondary-color: #0a1b29;
+    --tertiary-color: #01C38D;
+    --quaternary-color: #00ffff;
+    --quinary-color: #00cccc;
+    --hover-bottton-color: #008660;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.montserrat {
+  font-family: 'Montserrat', sans-serif !important;
+}
+
+.normal-font {
+  font-family: sans-serif !important;
+}
+
+.bg-primary-color {
+    background-color: var(--primary-color);
+}
+.bg-secondary-color {
+    background-color: var(--secondary-color);
+}
+.bg-tertiary-color {
+    background-color: var(--tertiary-color);
+}
+.bg-quaternary-color {
+    background-color: var(--quaternary-color);
+}
+.bg-quinary-color {
+    background-color: var(--quinary-color);
+}
+
+
+.color-primary-color {
+    color: var(--primary-color);
+}
+.color-secondary-color {
+    color: var(--secondary-color);
+}
+.color-tertiary-color {
+    color: var(--tertiary-color);
+}
+.color-quaternary-color {
+    color: var(--quaternary-color);
+}
+.color-quinary-color {
+    color: var(--quinary-color);
+}
+
+.cyber-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to right, #1a1a1a76 1px, transparent 1px), 
+                      linear-gradient(to bottom, #1a1a1a8b 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.6;
+    z-index: 0;
+  }
+  
+  .pulses div {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(50px);
+  }
+  
+  .pulse1 {
+    top: 25%;
+    left: 0%;
+    width: 50%;
+    height: 50%;
+    background: rgba(0, 255, 255, 0.1);
+  }
+  
+  .pulse2 {
+    bottom: 33%;
+    right: 0%;
+    width: 50%;
+    height: 50%;
+    background: rgba(0, 255, 255, 0.15);
+  }
+  
+  .pulse3 {
+    top: 50%;
+    left: 50%;
+    width: 50%;
+    height: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 255, 255, 0.05);
+  }

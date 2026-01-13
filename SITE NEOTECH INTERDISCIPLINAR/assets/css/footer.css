@@ -1,0 +1,137 @@
+  
+  .footer {
+    background-color: var(--primary-color) !important;
+    color: #ccc;
+    border-top: 1px solid #333;
+    padding: 60px 20px 30px;
+  }
+  
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+  }
+  
+  .footer-section h3 {
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  
+  .footer-links {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-links li a {
+    display: block;
+    color: #aaa;
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+  
+  .footer-links li a:hover {
+    color: #00c5ff;
+  }
+  
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .brand-icon {
+    background: linear-gradient(45deg, #00c5ff, #00ffcb);
+    color: #1c1f26;
+    font-weight: bold;
+    font-size: 12px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+  }
+  
+  .brand-name {
+    font-size: 20px;
+    color: #00c5ff;
+    font-weight: bold;
+  }
+  
+  .footer-description {
+    margin: 16px 0;
+    font-size: 14px;
+    color: #bbb;
+  }
+  
+  .contact-info div {
+    margin: 6px 0;
+    font-size: 14px;
+  }
+  
+  .footer-bottom {
+    border-top: 1px solid #333;
+    margin-top: 40px;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  @media (min-width: 768px) {
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+  
+  .social-links a {
+    margin-left: 12px;
+    color: #aaa;
+    transition: color 0.3s;
+  }
+  
+  .social-links a:hover {
+    color: #00c5ff;
+  }
+  
+  /* Icon placeholders using emoji or you can use FontAwesome/Bootstrap icons */
+  .icon {
+    margin-right: 8px;
+  }
+  
+  .icon.phone::before {
+    content: "📞";
+  }
+  
+  .icon.mail::before {
+    content: "✉️";
+  }
+  
+  .icon.map::before {
+    content: "📍";
+  }
+  
+  .icon.facebook::before {
+    content: "📘";
+  }
+  
+  .icon.twitter::before {
+    content: "🐦";
+  }
+  
+  .icon.instagram::before {
+    content: "📸";
+  }
+  
+  .icon.youtube::before {
+    content: "▶️";
+  }
+  
